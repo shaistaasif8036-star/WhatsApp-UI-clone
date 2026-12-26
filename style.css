@@ -1,0 +1,446 @@
+/* =====================================
+   WHATSAPP CLONE - STYLE.CSS
+   Modern WhatsApp UI Design
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #dce2e5;
+    color: #111b21;
+}
+
+.app {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 380px;
+    min-width: 300px;
+    border-right: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+}
+
+.top {
+    height: 60px;
+    background: #f0f2f5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #008f75;
+}
+
+.actions {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: #54656f;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.7;
+}
+
+/* NAVIGATION TABS */
+
+.tabs {
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 5px;
+    border-bottom: 1px solid #eee;
+}
+
+.tabs button {
+    font-size: 13px;
+    padding: 8px;
+}
+
+.tabs button.active {
+    color: #008f75;
+    border-bottom: 3px solid #008f75;
+}
+
+/* SEARCH BAR */
+
+.search {
+    padding: 10px;
+    background: #fff;
+}
+
+.search input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: #f0f2f5;
+    outline: none;
+    font-size: 14px;
+}
+
+/* CHAT LIST */
+
+.chatlist {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.contact {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    gap: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #f1f1f1;
+    transition: background 0.2s;
+}
+
+.contact:hover {
+    background: #f5f6f6;
+}
+
+.avatar {
+    width: 49px;
+    height: 49px;
+    border-radius: 50%;
+    background: #d8e8e2;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.info {
+    flex: 1;
+    min-width: 0;
+}
+
+.info strong {
+    font-size: 16px;
+}
+
+.info p {
+    font-size: 13px;
+    color: #667781;
+    margin-top: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.time {
+    font-size: 11px;
+    color: #667781;
+}
+
+/* MAIN CHAT SCREEN */
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #efeae2;
+}
+
+.welcome {
+    margin: auto;
+    text-align: center;
+    color: #667781;
+    padding: 25px;
+}
+
+.welcome h2 {
+    font-size: 30px;
+    font-weight: 300;
+    margin: 20px;
+}
+
+.welcome p {
+    line-height: 1.7;
+}
+
+/* CHAT HEADER */
+
+.chathead {
+    height: 60px;
+    background: #f0f2f5;
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    gap: 12px;
+}
+
+.chathead .details {
+    flex: 1;
+}
+
+.chathead small {
+    display: block;
+    color: #667781;
+    margin-top: 5px;
+}
+
+/* MESSAGE AREA */
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 25px 7%;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    background: #efeae2;
+}
+
+.msg {
+    padding: 10px 12px;
+    background: #ffffff;
+    border-radius: 9px;
+    max-width: 75%;
+    align-self: flex-start;
+    box-shadow: 0 1px 1px #ccc;
+    overflow-wrap: anywhere;
+}
+
+.msg.mine {
+    background: #d9fdd3;
+    align-self: flex-end;
+}
+
+.msg small {
+    font-size: 10px;
+    color: #667781;
+    display: block;
+    text-align: right;
+    margin-top: 5px;
+}
+
+/* MESSAGE INPUT */
+
+.composer {
+    background: #f0f2f5;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.composer input {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    min-width: 0;
+    font-size: 14px;
+}
+
+.send {
+    background: #008f75;
+    color: white;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+}
+
+/* VOICE MESSAGE BUTTON */
+
+.composer button[title="Voice message"] {
+    color: #008f75;
+    font-size: 23px;
+}
+
+/* VIDEO MESSAGE BUTTON */
+
+.composer button[title="Video message"] {
+    color: #008f75;
+    font-size: 22px;
+}
+
+/* POPUP PANELS */
+
+.panel {
+    display: none;
+    position: absolute;
+    bottom: 75px;
+    left: 15px;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #aaa;
+    z-index: 5;
+    max-width: 300px;
+}
+
+.panel button {
+    padding: 10px;
+    font-size: 16px;
+}
+
+.panel.show {
+    display: block;
+}
+
+/* SCROLLBAR */
+
+.chatlist::-webkit-scrollbar,
+.messages::-webkit-scrollbar {
+    width: 5px;
+}
+
+.chatlist::-webkit-scrollbar-thumb,
+.messages::-webkit-scrollbar-thumb {
+    background: #bbb;
+    border-radius: 10px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .main {
+        display: none;
+    }
+
+    .app.chat-open .sidebar {
+        display: none;
+    }
+
+    .app.chat-open .main {
+        display: flex;
+        width: 100%;
+    }
+
+    .messages {
+        padding: 15px 4%;
+    }
+
+    .composer {
+        gap: 7px;
+    }
+
+    .composer input {
+        min-width: 0;
+    }
+
+}
+
+/* DARK MODE */
+
+body.dark {
+    background: #111b21;
+    color: #e9edef;
+}
+
+body.dark .sidebar,
+body.dark .chatlist,
+body.dark .search {
+    background: #111b21;
+}
+
+body.dark .top,
+body.dark .chathead,
+body.dark .composer {
+    background: #202c33;
+}
+
+body.dark .contact:hover {
+    background: #202c33;
+}
+
+body.dark .info p,
+body.dark .chathead small {
+    color: #aebac1;
+}
+
+body.dark .search input,
+body.dark .composer input {
+    background: #202c33;
+    color: white;
+}
+
+body.dark .msg {
+    background: #202c33;
+    color: white;
+}
+
+body.dark .msg.mine {
+    background: #005c4b;
+}
+
+body.dark .messages {
+    background: #0b141a;
+}
+
+body.dark .panel {
+    background: #202c33;
+    color: white;
+}
+
+/* BUTTON ANIMATION */
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* INPUT FOCUS */
+
+.composer input:focus {
+    outline: 1px solid #008f75;
+}
+
+/* SMALL SCREEN */
+
+@media (max-width: 400px) {
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .tabs button {
+        font-size: 12px;
+    }
+
+    .avatar {
+        width: 43px;
+        height: 43px;
+    }
+
+    .composer {
+        gap: 5px;
+        padding: 7px;
+    }
+
+}

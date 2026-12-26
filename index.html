@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Clone</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#dce2e5;color:#111}
+.app{height:100vh;display:flex;overflow:hidden;background:#fff}
+.sidebar{width:380px;min-width:300px;border-right:1px solid #ddd;display:flex;flex-direction:column}
+.top{height:60px;background:#f0f2f5;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.logo{font-size:23px;font-weight:bold;color:#008f75}
+.actions{display:flex;gap:18px;align-items:center}
+button{border:0;background:none;cursor:pointer;font-size:20px;color:#54656f}
+.tabs{display:flex;justify-content:space-around;padding:12px 5px;border-bottom:1px solid #eee}
+.tabs button{font-size:13px;padding:8px}
+.tabs button.active{color:#008f75;border-bottom:3px solid #008f75}
+.search{padding:10px;background:#fff}
+.search input{width:100%;padding:12px;border:0;border-radius:9px;background:#f0f2f5;outline:none}
+.chatlist{overflow-y:auto;flex:1}
+.contact{height:76px;display:flex;align-items:center;padding:10px;gap:12px;cursor:pointer;border-bottom:1px solid #f1f1f1}
+.contact:hover{background:#f5f6f6}
+.avatar{width:49px;height:49px;border-radius:50%;background:#d8e8e2;display:grid;place-items:center;font-size:24px;flex-shrink:0}
+.info{flex:1;min-width:0}
+.info strong{font-size:16px}
+.info p{font-size:13px;color:#667781;margin-top:6px;white-space:nowrap;overflow:hidden}
+.time{font-size:11px;color:#667781}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;background:#efeae2}
+.welcome{margin:auto;text-align:center;color:#667781;padding:25px}
+.welcome h2{font-size:30px;font-weight:300;margin:20px}
+.welcome p{line-height:1.7}
+.chathead{height:60px;background:#f0f2f5;display:flex;align-items:center;padding:10px 16px;gap:12px}
+.chathead .details{flex:1}
+.chathead small{display:block;color:#667781;margin-top:5px}
+.messages{flex:1;overflow-y:auto;padding:25px 7%;display:flex;flex-direction:column;gap:9px}
+.msg{padding:10px 12px;background:#fff;border-radius:9px;max-width:75%;align-self:flex-start;box-shadow:0 1px 1px #ccc;overflow-wrap:anywhere}
+.msg.mine{background:#d9fdd3;align-self:flex-end}
+.msg small{font-size:10px;color:#667781;display:block;text-align:right;margin-top:5px}
+.composer{background:#f0f2f5;padding:10px;display:flex;align-items:center;gap:12px}
+.composer input{flex:1;padding:13px;border:0;border-radius:10px;outline:none;min-width:0}
+.send{background:#008f75;color:white;border-radius:50%;width:42px;height:42px}
+.panel{display:none;position:absolute;bottom:75px;left:15px;background:white;padding:15px;border-radius:12px;box-shadow:0 3px 15px #aaa;z-index:5;max-width:300px}
+.panel button{padding:10px;font-size:16px}
+.panel.show{display:block}
+@media(max-width:650px){
+.sidebar{width:100%;min-width:0}
+.main{display:none}
+.app.chat-open .sidebar{display:none}
+.app.chat-open .main{display:flex;width:100%}
+.messages{padding:15px 4%}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<aside class="sidebar">
+ <div class="top">
+  <span class="logo">WhatsApp</span>
+  <div class="actions">
+   <button onclick="newChat()">＋</button>
+   <button onclick="toggleMenu()">⋮</button>
+  </div>
+ </div>
+
+ <div class="panel" id="menu">
+  <button onclick="newChat()">New chat</button><br>
+  <button onclick="alert('New group')">New group</button><br>
+  <button onclick="alert('Settings')">Settings</button><br>
+  <button onclick="alert('Profile')">Profile</button><br>
+  <button onclick="alert('Archived chats')">Archived</button>
+ </div>
+
+ <div class="tabs">
+  <button class="active" onclick="showTab('Chats',this)">Chats</button>
+  <button onclick="showTab('Updates',this)">Updates</button>
+  <button onclick="showTab('Communities',this)">Communities</button>
+  <button onclick="showTab('Calls',this)">Calls</button>
+ </div>
+
+ <div class="search">
+  <input id="search" placeholder="Search or start a new chat..." oninput="filterChats()">
+ </div>
+
+ <div class="chatlist" id="chatlist">
+  <div class="contact" onclick="openChat('Ali Ahmed','🧑')">
+   <div class="avatar">🧑</div>
+   <div class="info"><strong>Ali Ahmed</strong><p>Hey! How are you?</p></div>
+   <span class="time">10:30</span>
+  </div>
+  <div class="contact" onclick="openChat('Family Group','👨‍👩‍👧')">
+   <div class="avatar">👨‍👩‍👧</div>
+   <div class="info"><strong>Family Group</strong><p>Mom: Good morning ❤️</p></div>
+   <span class="time">09:45</span>
+  </div>
+  <div class="contact" onclick="openChat('Ahmed Khan','👨')">
+   <div class="avatar">👨</div>
+   <div class="info"><strong>Ahmed Khan</strong><p>Voice message</p></div>
+   <span class="time">Yesterday</span>
+  </div>
+  <div class="contact" onclick="openChat('Friends Forever','👬')">
+   <div class="avatar">👬</div>
+   <div class="info"><strong>Friends Forever</strong><p>Photo</p></div>
+   <span class="time">Yesterday</span>
+  </div>
+  <div class="contact" onclick="openChat('Sara','👩')">
+   <div class="avatar">👩</div>
+   <div class="info"><strong>Sara</strong><p>Thank you!</p></div>
+   <span class="time">Monday</span>
+  </div>
+ </div>
+</aside>
+
+<main class="main">
+ <div class="welcome" id="welcome">
+  <div style="font-size:75px">💬</div>
+  <h2>WhatsApp Web</h2>
+  <p>Send and receive messages in this demo interface.</p>
+  <p style="margin-top:25px">Your personal messages stay on this demo screen.</p>
+ </div>
+
+ <div id="conversation" style="display:none;flex:1;flex-direction:column;min-height:0">
+  <header class="chathead">
+   <button onclick="backToChats()">←</button>
+   <div class="avatar" id="chatAvatar">🧑</div>
+   <div class="details">
+    <strong id="chatName">Contact</strong>
+    <small>online</small>
+   </div>
+   <div class="actions">
+    <button onclick="alert('Demo voice call')">📞</button>
+    <button onclick="alert('Demo video call')">📹</button>
+    <button onclick="toggleMenu()">⋮</button>
+   </div>
+  </header>
+
+  <div class="messages" id="messages"></div>
+
+  <div class="composer">
+   <button onclick="togglePanel('emojiPanel')">😊</button>
+   <button onclick="togglePanel('attachPanel')">📎</button>
+   <input id="messageInput" placeholder="Type a message" onkeydown="if(event.key==='Enter')sendMessage()">
+   <button onclick="videoNote()" title="Video message">🎥</button>
+   <button onclick="voiceMessage()" title="Voice message">🎙️</button>
+   <button class="send" onclick="sendMessage()">➤</button>
+  </div>
+
+  <div class="panel" id="emojiPanel">
+   <button onclick="addEmoji('😀')">😀</button>
+   <button onclick="addEmoji('😂')">😂</button>
+   <button onclick="addEmoji('❤️')">❤️</button>
+   <button onclick="addEmoji('😍')">😍</button>
+   <button onclick="addEmoji('👍')">👍</button>
+   <button onclick="addEmoji('🔥')">🔥</button>
+  </div>
+
+  <div class="panel" id="attachPanel">
+   <button onclick="demoOption('Photo')">🖼️ Photo</button><br>
+   <button onclick="demoOption('Document')">📄 Document</button><br>
+   <button onclick="demoOption('Camera')">📷 Camera</button><br>
+   <button onclick="demoOption('Location')">📍 Location</button><br>
+   <button onclick="demoOption('Contact')">👤 Contact</button><br>
+   <button onclick="demoOption('Poll')">📊 Poll</button><br>
+   <button onclick="demoOption('Event')">📅 Event</button>
+  </div>
+ </div>
+</main>
+</div>
+
+<script>
+let currentChat='';
+let currentAvatar='🧑';
+
+function toggleMenu(){
+ document.getElementById('menu').classList.toggle('show');
+}
+
+function togglePanel(id){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
+ document.getElementById(id).classList.toggle('show');
+}
+
+function openChat(name,avatar){
+ currentChat=name;
+ currentAvatar=avatar;
+ document.getElementById('chatName').textContent=name;
+ document.getElementById('chatAvatar').textContent=avatar;
+ document.getElementById('welcome').style.display='none';
+ document.getElementById('conversation').style.display='flex';
+ document.getElementById('app').classList.add('chat-open');
+ document.getElementById('messages').innerHTML=
+ '<div class="msg">Hello! Welcome to this demo.<small>10:30 ✓✓</small></div>'+
+ '<div class="msg mine">Hi! How are you?<small>10:31 ✓✓</small></div>';
+}
+
+function backToChats(){
+ document.getElementById('app').classList.remove('chat-open');
+ document.getElementById('conversation').style.display='none';
+ document.getElementById('welcome').style.display='block';
+}
+
+function sendMessage(){
+ let input=document.getElementById('messageInput');
+ let value=input.value.trim();
+ if(!value)return;
+ addMessage(value,'mine');
+ input.value='';
+}
+
+function addMessage(text,type){
+ let messages=document.getElementById('messages');
+ let div=document.createElement('div');
+ div.className='msg '+type;
+ div.appendChild(document.createTextNode(text));
+ let time=document.createElement('small');
+ time.textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' ✓✓';
+ div.appendChild(time);
+ messages.appendChild(div);
+ messages.scrollTop=messages.scrollHeight;
+}
+
+function voiceMessage(){
+ addMessage('🎙️ Voice message (demo)','mine');
+}
+
+function videoNote(){
+ addMessage('🎥 Video message (demo)','mine');
+}
+
+function addEmoji(emoji){
+ document.getElementById('messageInput').value+=emoji;
+ document.getElementById('messageInput').focus();
+}
+
+function demoOption(name){
+ addMessage('📎 '+name+' (demo option)','mine');
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
+}
+
+function newChat(){
+ let name=prompt('Enter contact name');
+ if(name){
+  let div=document.createElement('div');
+  div.className='contact';
+  div.onclick=()=>openChat(name,'👤');
+  div.innerHTML='<div class="avatar">👤</div><div class="info"><strong></strong><p>New chat</p></div>';
+  div.querySelector('strong').textContent=name;
+  document.getElementById('chatlist').prepend(div);
+  openChat(name,'👤');
+ }
+}
+
+function showTab(tab,button){
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ if(tab==='Chats'){
+  document.getElementById('chatlist').style.display='block';
+ }else{
+  document.getElementById('chatlist').style.display='none';
+  alert(tab+' section - Demo UI');
+ }
+}
+
+function filterChats(){
+ let q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.contact').forEach(c=>{
+  c.style.display=c.innerText.toLowerCase().includes(q)?'flex':'none';
+ });
+}
+</script>
+</body>
+</html>
